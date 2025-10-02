@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"math"
-	"strings"
 )
 
 type Node struct {
@@ -112,17 +111,18 @@ func main() {
 	fmt.Println("   • Estado objetivo: (7, 1, 0)")
 	fmt.Println()
 
-	// solution := DepthFirstGraphSearch(problem)
-
 	fmt.Println()
 	fmt.Println("================================================================================")
 	fmt.Println("🎯 SOLUÇÃO ENCONTRADA!")
 	fmt.Println("================================================================================")
 	fmt.Println()
 
-	// PrintSolutionPath(solution)
-	// PrintSolutionTree(solution)
-	PrintSolutionPath(bestFirstGraphSearch(problem, Heuristic, true))
+	PrintSolutionTree(DepthFirstGraphSearch(problem))
+	PrintSolutionTree(AStarSearch(problem, Heuristic))
+	PrintSolutionTree(bestFirstGraphSearch(problem, Heuristic, true))
+
+	fmt.Println("Digit qualquer tecla para continuar...")
+	fmt.Scanln()
 
 }
 
@@ -136,18 +136,6 @@ func DepthFirstGraphSearch(problem WaterContainersProblem) Node {
 	fmt.Println()
 
 	for i := 0; i < len(tree); i++ {
-		currentNode := tree[i]
-
-		// Mostrar estado atual sendo explorado
-		if i < 20 { // Limitar saída para os primeiros 20 estados
-			indent := strings.Repeat("  ", currentNode.Level)
-			fmt.Printf("%sNível %d: (%d,%d,%d)", indent, currentNode.Level,
-				currentNode.A[0], currentNode.B[0], currentNode.C[0])
-			if currentNode.Action != "INICIAL" {
-				fmt.Printf(" ← %s", currentNode.Action)
-			}
-			fmt.Println()
-		}
 
 		actions := problem.Actions(tree[i])
 		for j := range len(actions) {
@@ -360,4 +348,10 @@ func bestFirstGraphSearch(problem WaterContainersProblem, f func(Node) int, disp
 		}
 	}
 	return Node{}
+}
+
+func AStarSearch(problem WaterContainersProblem, heuristic func(Node) int) Node {
+	return bestFirstGraphSearch(problem, func(node Node) int {
+		return node.Level + heuristic(node)
+	}, true)
 }
