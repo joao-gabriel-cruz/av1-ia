@@ -5,7 +5,7 @@ Implementação de algoritmos de busca para resolver o problema clássico dos re
 ## 📌 Alunos
 - Alan de Souza Correia - 06003869
 - Eduardo Pablo Aragão Meyer da Silva - 06003231
-- Gustavo Rodrigues - 06003617
+- Gustavo Rodrigues - 06003616
 - João Gabriel Pinho da Cruz - 06003647
 
 ## 📋 Descrição do Problema
